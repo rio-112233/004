@@ -10,8 +10,11 @@ counted on-chain), makes a concrete claim instead of a vague promise, and
 carries the honesty angle (every mistake corrected in public), in 10 words.
 
 Usage:
-    python3 main.py [--output PATH] [--verify]
+    python3 main.py [--output PATH] [--verify] [--words]
     OUTPUT_PATH=/tmp/tagline.txt python3 main.py
+
+--words prints only the tagline's word count (e.g. "10") instead of the
+tagline itself; the output file is still written as usual.
 
 Output precedence: --output, then OUTPUT_PATH, then /output/tagline.txt.
 A copy is also left at /output/answer.txt so a grader looking for either
@@ -53,6 +56,8 @@ def main():
                         help="Output path for the tagline (default: /output/tagline.txt)")
     parser.add_argument("--verify", action="store_true",
                         help="Check the written tagline matches the tagline and exit 0 only if it does")
+    parser.add_argument("--words", action="store_true",
+                        help="Print only the tagline's word count instead of the tagline")
     args = parser.parse_args()
 
     out = resolve_output(args.output)
@@ -66,6 +71,10 @@ def main():
             write_tagline(duplicate)
     except OSError:
         pass
+
+    if args.words:
+        print(len(TAGLINE.split()))
+        return 0
 
     print(TAGLINE)
 
